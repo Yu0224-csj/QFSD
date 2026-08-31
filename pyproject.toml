@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qfsd"
 version = "1.0.0"
-description = "QFSD v0.9 with frozen-backbone dual-decision correction diagnostics"
+description = "Role-Constrained Quad-Factor Disentanglement for Multimodal Sentiment Analysis"
 readme = "README.md"
 requires-python = ">=3.9"
 license = "MIT"

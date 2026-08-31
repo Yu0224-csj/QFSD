@@ -130,7 +130,7 @@ Relevant sources:
 
 ## Citation
 
-Use the manuscript citation in `CITATION.cff` after replacing placeholder metadata.
+Use the software citation provided in `CITATION.cff`.
 
 ## License
 

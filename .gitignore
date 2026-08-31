@@ -10,12 +10,12 @@ __pycache__/
 *.npz
 *.pkl
 
-runs/
-logs/
-cache/
-models/
-data/
-dataset/
+/runs/
+/logs/
+/cache/
+/models/
+/data/
+/dataset/
 
 *.before_*
 *.backup
@@ -26,7 +26,7 @@ dataset/
 .idea/
 
 # Local reconstruction backups
-.backups/
+/.backups/
 *.egg-info/
 build/
 dist/
