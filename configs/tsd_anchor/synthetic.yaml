@@ -1,0 +1,48 @@
+inherits: ../synthetic.yaml
+experiment:
+  name: tsd_anchor_synthetic
+model:
+  architecture: tsd_anchor
+  text_mode: features
+  finetune_bert: false
+  hidden_dim: 16
+  fusion_dim: 16
+  num_heads: 4
+  ffn_dim: 32
+  unimodal_layers: 0
+  tsd_tcn_layers: 1
+  conv_kernel_size: {L: 3, A: 3, V: 3}
+  max_tokens: {L: 8, A: 8, V: 8}
+  input_dropout: 0.0
+  factor_dropout: 0.0
+  attention_dropout: 0.0
+  output_dropout: 0.0
+  tsd_gating_hidden: 16
+  tsd_gating_temperature: 1.0
+  tsd_predictor_hidden: 16
+loss:
+  task_loss: mse
+  hsic_kernel: linear
+  hsic_normalized: false
+  tsd_orth_normalize: true
+  lambda_com: 1.0
+  lambda_pair: 1.0
+  lambda_pri: 0.01
+  lambda_orth: 0.001
+  lambda_sup: 0.1
+training:
+  optimizer: adam
+  batch_size: 4
+  epochs: 1
+  learning_rate: 1.0e-3
+  bert_learning_rate: 1.0e-3
+  weight_decay: 0.0
+  grad_clip: 1.0
+  gradient_accumulation: 1
+  early_stop_patience: 1
+  lr_patience: 1
+  num_workers: 0
+  pin_memory: false
+  amp: false
+  evaluate_test: true
+  selection_metric: mae

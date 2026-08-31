@@ -1,0 +1,33 @@
+inherits: mosi_fbdc_base_dual.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_mae_stack_dual
+model:
+  anchor_mode: fixed_stack
+  fixed_stack_weights:
+  - 0.00435
+  - 0.001121
+  - 0.000301
+  - 0.002608
+  - 0.000422
+  - 0.175185
+  - 0.382463
+  - 0.433549
+  fixed_stack_scale: 1.040654
+  fixed_stack_bias: -0.171083
+  fixed_stack_quant_blend: 0.0
+  fixed_stack_boundary_push: 0.0
+  use_expert_blend: false
+  affine_scale_limit: 0.015
+  affine_bias_limit: 0.05
+  delta_limit: 0.1
+  ordinal_limit: 0.28
+  ordinal_scale: 0.55
+  sign_scale: 0.2
+loss:
+  lambda_safe: 0.45
+  lambda_correction_l2: 0.04
+  lambda_gate_utility: 0.12
+  lambda_boundary: 0.07
+  lambda_sign_margin: 0.18
+  boundary_margin: 0.03
+  sign_margin: 0.1

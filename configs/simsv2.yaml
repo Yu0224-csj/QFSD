@@ -1,0 +1,12 @@
+inherits: base.yaml
+experiment:
+  name: simsv2_native
+
+data:
+  path: dataset/SIMSV2/Processed/unaligned.pkl
+  text_key: text
+
+model:
+  text_mode: features
+  finetune_bert: false
+  max_tokens: {L: 64, A: 96, V: 96}

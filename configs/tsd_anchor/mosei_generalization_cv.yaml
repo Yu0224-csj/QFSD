@@ -1,0 +1,11 @@
+inherits: mosi_generalization_cv.yaml
+
+experiment:
+  name: tsd_mosei_generalization_cv
+
+data:
+  path: /root/shared-nvme/qfsd/data/MMSA/MOSEI/Processed/aligned_50.pkl
+
+training:
+  checkpoint_top_k: 3
+  early_stop_patience: 8

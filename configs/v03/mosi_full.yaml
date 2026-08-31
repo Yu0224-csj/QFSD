@@ -1,0 +1,16 @@
+inherits: mosi_anchor_mbsa.yaml
+experiment:
+  name: v03_full
+model:
+  enable_ngrf: true
+  fusion_weight_mode: content_trust
+  ngrf_eta: 0.50
+  ngrf_trust_temperature: 0.70
+  fusion_temperature: 1.0
+  pair_trust_aggregation: geometric
+  training_corruption_prob: {L: 0.03, A: 0.12, V: 0.12}
+  training_corruption_noise_std: 0.08
+  training_corruption_feature_dropout: 0.08
+loss:
+  lambda_trust: 0.05
+  lambda_fusion_bal: 0.002

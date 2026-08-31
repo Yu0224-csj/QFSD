@@ -1,0 +1,6 @@
+inherits: ../mosi_aligned.yaml
+experiment:
+  name: ablation_content_only
+model:
+  enable_ngrf: false
+  fusion_weight_mode: content_only

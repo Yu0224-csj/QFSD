@@ -1,0 +1,19 @@
+inherits: mosi_cre_all_top2.yaml
+
+experiment:
+  name: oracle_mosi_v08_cre_language_pair
+
+model:
+  cre_top_k: 2
+  cre_router_temperature: 0.28
+  cre_enabled_experts: [language, pair]
+  ordinal_blend: 0.20
+  binary_correction_scale: 0.16
+
+loss:
+  lambda_ord: 0.14
+  lambda_bin: 0.12
+  lambda_expert: 0.14
+  lambda_expert_residual: 0.24
+  lambda_expert_router_ce: 0.16
+  cre_candidate_loss_mix: 0.45

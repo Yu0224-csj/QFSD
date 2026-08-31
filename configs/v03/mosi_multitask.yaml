@@ -1,0 +1,14 @@
+inherits: mosi_regularized.yaml
+experiment:
+  name: v03_multitask
+model:
+  enable_multitask_heads: true
+  prediction_mode: plain
+  ordinal_blend: 0.10
+loss:
+  lambda_ord: 0.10
+  lambda_bin: 0.05
+  lambda_group: 0.04
+  lambda_modality: 0.04
+  lambda_prediction_consistency: 0.02
+  lambda_ordinal_monotonic: 0.01

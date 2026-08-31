@@ -1,0 +1,11 @@
+inherits: mosi_gb128_bert2e5_freeze2_mse.yaml
+
+experiment:
+  name: tsd_mosi_generalization_cv
+
+training:
+  evaluate_test: false
+  selection_metric: mae
+  checkpoint_top_k: 5
+  checkpoint_average_tolerance: 0.0
+  early_stop_patience: 12

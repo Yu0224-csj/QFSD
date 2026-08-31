@@ -1,0 +1,5 @@
+inherits: mosi_full.yaml
+experiment:
+  name: v03_full_clean
+model:
+  training_corruption_prob: {L: 0.0, A: 0.0, V: 0.0}

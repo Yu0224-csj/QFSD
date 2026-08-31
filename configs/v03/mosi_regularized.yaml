@@ -1,0 +1,48 @@
+inherits: ../mosi_aligned_4090.yaml
+experiment:
+  name: v03_regularized
+model:
+  hidden_dim: 128
+  fusion_dim: 128
+  num_heads: 4
+  ffn_dim: 384
+  factor_layers: 1
+  sai_layers: 1
+  sai_parameter_sharing: type
+  use_factor_id_embeddings: true
+  conv_kernel_size: {L: 5, A: 5, V: 5}
+  input_dropout: 0.15
+  factor_dropout: 0.25
+  attention_dropout: 0.25
+  output_dropout: 0.40
+  enable_mbsa: false
+  enable_ngrf: false
+  fusion_weight_mode: content_only
+  enable_multitask_heads: false
+  prediction_mode: plain
+loss:
+  task_loss: l1
+  lambda_com: 0.05
+  lambda_pair: 0.05
+  lambda_pri: 0.005
+  lambda_aff: 0.04
+  lambda_nui: 0.005
+  lambda_orth: 0.005
+  lambda_rec: 0.05
+  lambda_bal: 0.0
+  lambda_pair_nce: 0.01
+  lambda_global_nce: 0.01
+  lambda_sup: 0.03
+training:
+  optimizer: adamw
+  learning_rate: 7.5e-5
+  bert_learning_rate: 1.0e-5
+  weight_decay: 5.0e-4
+  gradient_accumulation: 4
+  grad_clip: 0.6
+  factor_warmup_epochs: 0
+  bert_freeze_epochs: 1
+  early_stop_patience: 12
+  lr_patience: 4
+  selection_metric: composite
+  selection_weights: {acc7: 0.12, acc2: 0.04, f1: 0.04, corr: 0.02}

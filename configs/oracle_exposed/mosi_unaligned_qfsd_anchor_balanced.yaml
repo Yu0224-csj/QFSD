@@ -1,0 +1,10 @@
+inherits: mosi_qfsd_anchor_l1_balanced.yaml
+
+experiment:
+  name: oracle_mosi_unaligned_qfsd_anchor_balanced
+
+data:
+  path: /root/shared-nvme/qfsd/data/MMSA/MOSI/Processed/unaligned_50.pkl
+
+model:
+  max_tokens: {L: 50, A: 96, V: 96}

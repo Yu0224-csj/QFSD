@@ -1,0 +1,42 @@
+inherits: synthetic.yaml
+
+experiment:
+  name: synthetic_lfhe_v07
+
+model:
+  prediction_mode: hierarchical_experts
+  enable_multitask_heads: true
+  ordinal_blend: 0.10
+  ordinal_temperature: 1.0
+  binary_correction_scale: 0.08
+  enable_mbsa: false
+  enable_ngrf: false
+  fusion_weight_mode: content_only
+  sai_parameter_sharing: type
+  use_factor_id_embeddings: true
+  lfhe_num_heads: 4
+  lfhe_ffn_dim: 32
+  lfhe_layers: 1
+  lfhe_attention_dropout: 0.0
+  lfhe_include_raw_language: true
+  hierarchical_router_temperature: 0.75
+  hierarchical_router_hidden: 32
+  hierarchical_router_blend_scale: 0.80
+  hierarchical_router_prior: [0.24, 0.11, 0.11, 0.12, 0.10, 0.10, 0.22]
+  hierarchical_router_prior_strength: 0.10
+
+loss:
+  task_loss: l1
+  lambda_expert: 0.15
+  lambda_expert_router: 0.05
+  lambda_expert_balance: 0.01
+  lambda_ord: 0.10
+  lambda_bin: 0.05
+  expert_router_target_temperature: 0.35
+  expert_router_target_prior_mix: 0.10
+  expert_router_entropy_floor: 1.20
+
+training:
+  epochs: 1
+  evaluate_test: true
+  selection_metric: mae

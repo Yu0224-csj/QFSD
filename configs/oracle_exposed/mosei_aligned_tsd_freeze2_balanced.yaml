@@ -1,0 +1,14 @@
+inherits: mosi_tsd_freeze2_balanced.yaml
+
+experiment:
+  name: oracle_mosei_aligned_tsd_freeze2_balanced
+
+data:
+  path: /root/shared-nvme/qfsd/data/MMSA/MOSEI/Processed/aligned_50.pkl
+
+model:
+  max_tokens: {L: 50, A: 50, V: 50}
+  input_dropout: 0.05
+
+training:
+  early_stop_patience: 8

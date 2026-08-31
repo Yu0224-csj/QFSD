@@ -1,0 +1,15 @@
+inherits: mosi_lfhe_base.yaml
+
+experiment:
+  name: oracle_mosi_v07_lfhe_boundary
+
+model:
+  ordinal_blend: 0.25
+  ordinal_temperature: 0.85
+  binary_correction_scale: 0.18
+  binary_correction_bandwidth: 0.85
+
+loss:
+  lambda_ord: 0.18
+  lambda_bin: 0.12
+  lambda_prediction_consistency: 0.02

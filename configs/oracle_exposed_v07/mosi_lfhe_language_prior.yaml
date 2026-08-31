@@ -1,0 +1,27 @@
+inherits: mosi_lfhe_base.yaml
+
+experiment:
+  name: oracle_mosi_v07_lfhe_language_prior
+
+model:
+  ordinal_blend: 0.18
+  binary_correction_scale: 0.10
+  binary_correction_bandwidth: 0.80
+  hierarchical_router_temperature: 0.70
+  hierarchical_router_blend_scale: 0.80
+  hierarchical_router_prior: [0.30, 0.13, 0.13, 0.10, 0.09, 0.07, 0.18]
+  hierarchical_router_prior_strength: 0.35
+
+loss:
+  lambda_ord: 0.14
+  lambda_bin: 0.10
+  expert_router_target_temperature: 0.30
+  expert_router_target_prior_mix: 0.15
+  expert_loss_weights:
+    language: 3.0
+    audio_to_language: 1.5
+    vision_to_language: 1.5
+    global: 1.0
+    pair: 1.2
+    private: 0.8
+    fused: 2.0

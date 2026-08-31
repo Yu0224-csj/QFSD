@@ -1,0 +1,18 @@
+inherits: mosi_core_l1.yaml
+experiment:
+  name: v03_current_anchor
+model:
+  enable_multitask_heads: true
+  prediction_mode: language_residual
+  language_delta_scale: 0.75
+  ordinal_blend: 0.10
+loss:
+  lambda_aff: 0.05
+  lambda_ord: 0.10
+  lambda_bin: 0.05
+  lambda_group: 0.04
+  lambda_modality: 0.04
+  lambda_language_base: 0.15
+  lambda_prediction_consistency: 0.02
+  lambda_ordinal_monotonic: 0.01
+  lambda_sup: 0.03

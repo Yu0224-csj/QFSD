@@ -1,0 +1,45 @@
+inherits: ../mosi_aligned_4090.yaml
+experiment:
+  name: tsd_anchor_paper128_mse
+  reconstructed_defaults: true
+model:
+  architecture: tsd_anchor
+  hidden_dim: 128
+  fusion_dim: 128
+  num_heads: 4
+  max_tokens: {L: 50, A: 50, V: 50}
+  conv_kernel_size: {L: 3, A: 3, V: 3}
+  tsd_tcn_layers: 1
+  input_dropout: 0.10
+  factor_dropout: 0.10
+  attention_dropout: 0.10
+  output_dropout: 0.20
+  tsd_gating_hidden: 128
+  tsd_gating_temperature: 1.0
+  tsd_predictor_hidden: 128
+loss:
+  task_loss: mse
+  hsic_kernel: linear
+  hsic_normalized: false
+  tsd_orth_normalize: true
+  lambda_com: 1.0
+  lambda_pair: 1.0
+  lambda_pri: 0.01
+  lambda_orth: 0.001
+  lambda_sup: 0.10
+training:
+  optimizer: adam
+  batch_size: 16
+  epochs: 50
+  learning_rate: 1.0e-4
+  bert_learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  grad_clip: 1.0
+  gradient_accumulation: 1
+  early_stop_patience: 10
+  lr_patience: 3
+  lr_factor: 0.5
+  num_workers: 4
+  amp: true
+  evaluate_test: false
+  selection_metric: mae

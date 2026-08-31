@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+title: "QFSD: Role-Constrained Quad-Factor Disentanglement for Multimodal Sentiment Analysis"
+message: "If you use this reconstructed implementation, please cite the QFSD manuscript and the prior works listed in the README."
+type: software
+authors:
+  - family-names: "Chai"
+    given-names: "Shijie"
+version: 1.0.0
+date-released: 2026-08-28
+license: MIT
+repository-code: "https://github.com/REPLACE_WITH_YOUR_ACCOUNT/QFSD"

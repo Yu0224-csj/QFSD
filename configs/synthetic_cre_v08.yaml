@@ -1,0 +1,37 @@
+inherits: synthetic.yaml
+experiment:
+  name: synthetic_cre_v08
+model:
+  prediction_mode: complementary_residual_experts
+  enable_mbsa: false
+  enable_ngrf: false
+  fusion_weight_mode: content_only
+  enable_multitask_heads: true
+  ordinal_blend: 0.10
+  binary_correction_scale: 0.05
+  sai_parameter_sharing: type
+  use_factor_id_embeddings: true
+  cre_num_heads: 4
+  cre_ffn_dim: 32
+  cre_layers: 1
+  cre_attention_dropout: 0.0
+  cre_include_raw_language: true
+  cre_router_temperature: 0.35
+  cre_router_context_scale: 0.20
+  cre_top_k: 2
+  cre_residual_limit: 1.0
+loss:
+  lambda_expert: 0.10
+  lambda_expert_residual: 0.15
+  lambda_expert_router: 0.08
+  lambda_expert_router_ce: 0.10
+  lambda_attractor_utility: 0.05
+  lambda_expert_diversity: 0.001
+  lambda_ord: 0.08
+  lambda_bin: 0.05
+training:
+  epochs: 1
+  factor_warmup_epochs: 0
+  evaluate_test: true
+  protocol_mode: clean
+  selection_metric: mae

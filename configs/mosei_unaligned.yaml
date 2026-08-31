@@ -1,0 +1,10 @@
+inherits: base.yaml
+experiment:
+  name: mosei_unaligned
+
+data:
+  path: dataset/MOSEI/Processed/unaligned_50.pkl
+
+model:
+  max_tokens: {L: 50, A: 96, V: 96}
+  input_dropout: 0.05

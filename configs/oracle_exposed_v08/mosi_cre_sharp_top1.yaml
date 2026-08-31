@@ -1,0 +1,15 @@
+inherits: mosi_cre_all_top2.yaml
+
+experiment:
+  name: oracle_mosi_v08_cre_sharp_top1
+
+model:
+  cre_top_k: 1
+  cre_router_temperature: 0.22
+  cre_router_context_scale: 0.10
+
+loss:
+  lambda_expert_router: 0.10
+  lambda_expert_router_ce: 0.20
+  cre_router_target_temperature: 0.12
+  cre_router_ce_mix: 1.25

@@ -1,0 +1,20 @@
+inherits: mosi_cre_all_top2.yaml
+
+experiment:
+  name: oracle_mosi_v08_cre_pair_private_fused
+
+model:
+  cre_top_k: 2
+  cre_router_temperature: 0.30
+  cre_enabled_experts: [language, pair, private, fused]
+  cre_residual_scales:
+    pair: 1.00
+    private: 0.85
+    fused: 0.90
+
+loss:
+  lambda_expert: 0.14
+  lambda_expert_residual: 0.22
+  lambda_expert_router: 0.10
+  lambda_expert_router_ce: 0.16
+  cre_router_target_temperature: 0.16

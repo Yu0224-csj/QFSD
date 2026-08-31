@@ -1,0 +1,9 @@
+inherits: base.yaml
+experiment:
+  name: mosi_unaligned
+
+data:
+  path: dataset/MOSI/Processed/unaligned_50.pkl
+
+model:
+  max_tokens: {L: 50, A: 96, V: 96}

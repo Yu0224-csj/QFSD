@@ -1,0 +1,11 @@
+inherits: mosi_fbdc_base.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_delta_trainonly
+training:
+  train_splits: [train]
+model:
+  delta_limit: 0.18
+  affine_scale_limit: 0.04
+  affine_bias_limit: 0.10
+loss:
+  lambda_safe: 0.25

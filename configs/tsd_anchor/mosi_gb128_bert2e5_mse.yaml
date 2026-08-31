@@ -1,0 +1,7 @@
+inherits: mosi_gradbalanced128_mse.yaml
+
+experiment:
+  name: tsd_gb128_bert2e5_mse
+
+training:
+  bert_learning_rate: 2.0e-5

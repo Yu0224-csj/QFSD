@@ -1,0 +1,21 @@
+inherits: mosi_paper128_mse.yaml
+experiment:
+  name: tsd_anchor_gradbalanced128_mse
+  reconstructed_defaults: true
+loss:
+  # Keep the published regression objective (MSE) and rebalance only the
+  # structural gradients.  Values are initialized from the three-batch
+  # gradient audit on MOSI aligned; they must be re-audited after any
+  # architecture-width or loss-definition change.
+  task_loss: mse
+  hsic_kernel: linear
+  hsic_normalized: false
+  tsd_orth_reduction: cov_fro
+  lambda_com: 0.25
+  lambda_pair: 12.0
+  lambda_pri: 20.0
+  lambda_orth: 0.0001
+  lambda_sup: 0.10
+training:
+  evaluate_test: false
+  selection_metric: mae

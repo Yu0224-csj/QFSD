@@ -1,0 +1,12 @@
+inherits: ../oracle_exposed_v15/mosei_unaligned_lfhe_boundary.yaml
+experiment:
+  name: legacy_monitor_mosei_unaligned_boundary
+training:
+  protocol_mode: legacy_monitor
+  selection_source: validation
+  scheduler_source: validation
+  evaluate_test: true
+  amp: false
+  batch_size: 16
+  gradient_accumulation: 1
+  num_workers: 6

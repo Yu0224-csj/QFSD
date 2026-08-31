@@ -1,0 +1,5 @@
+inherits: ../mosi_aligned.yaml
+experiment:
+  name: ablation_no_mbsa
+model:
+  enable_mbsa: false

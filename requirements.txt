@@ -1,0 +1,11 @@
+torch>=2.1
+numpy>=1.24
+scipy>=1.10
+scikit-learn>=1.2
+pandas>=1.5
+PyYAML>=6.0
+tqdm>=4.65
+matplotlib>=3.7
+# Optional for text_bert token triples:
+# transformers>=4.38
+# sentencepiece>=0.1.99

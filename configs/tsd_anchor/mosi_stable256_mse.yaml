@@ -1,0 +1,19 @@
+inherits: mosi_paper256_mse.yaml
+experiment:
+  name: tsd_anchor_stable256_mse
+model:
+  input_dropout: 0.20
+  factor_dropout: 0.15
+  attention_dropout: 0.20
+  output_dropout: 0.30
+loss:
+  task_loss: mse
+  lambda_com: 0.50
+  lambda_pair: 0.50
+  lambda_pri: 0.01
+  lambda_orth: 0.01
+  lambda_sup: 0.10
+training:
+  bert_learning_rate: 2.0e-5
+  learning_rate: 1.0e-4
+  gradient_accumulation: 4

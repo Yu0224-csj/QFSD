@@ -1,0 +1,9 @@
+inherits: mosi_multitask.yaml
+experiment:
+  name: v03_anchor
+model:
+  prediction_mode: language_residual
+  language_delta_scale: 0.75
+  ordinal_blend: 0.10
+loss:
+  lambda_language_base: 0.15

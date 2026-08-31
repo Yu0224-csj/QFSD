@@ -1,0 +1,18 @@
+inherits: mosi_lfhe_base.yaml
+
+experiment:
+  name: oracle_mosi_v07_lfhe_soft_router
+
+model:
+  ordinal_blend: 0.20
+  binary_correction_scale: 0.12
+  hierarchical_router_temperature: 1.15
+  hierarchical_router_blend_scale: 0.65
+  hierarchical_router_prior_strength: 0.20
+
+loss:
+  lambda_expert_router: 0.06
+  lambda_expert_balance: 0.02
+  expert_router_target_temperature: 0.55
+  expert_router_target_prior_mix: 0.20
+  expert_router_entropy_floor: 1.45

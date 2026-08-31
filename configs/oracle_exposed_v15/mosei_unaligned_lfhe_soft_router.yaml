@@ -1,0 +1,26 @@
+inherits: ../oracle_exposed_v13/mosei_aligned_lfhe_soft_router.yaml
+
+experiment:
+  name: oracle_mosei_unaligned_v15_lfhe_soft_router
+
+data:
+  path: /root/shared-nvme/qfsd/data/MMSA/MOSEI/unaligned_50.pkl
+
+model:
+  max_tokens:
+    L: 50
+    A: 96
+    V: 96
+
+training:
+  batch_size: 4
+  gradient_accumulation: 4
+  num_workers: 4
+  amp: false
+  epochs: 50
+  early_stop_patience: 10
+  selection_targets:
+    mae: 0.525
+    acc7: 0.546
+    acc2: 0.862
+    f1: 0.862

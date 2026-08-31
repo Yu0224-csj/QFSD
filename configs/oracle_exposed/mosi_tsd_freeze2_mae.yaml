@@ -1,0 +1,13 @@
+inherits: ../tsd_anchor/mosi_gb128_bert2e5_freeze2_mse_final.yaml
+
+experiment:
+  name: oracle_mosi_tsd_freeze2_mae
+
+training:
+  protocol_mode: test_oracle
+  selection_source: test
+  scheduler_source: test
+  selection_metric: mae
+  evaluate_test: true
+  early_stop_patience: 12
+  checkpoint_top_k: 1

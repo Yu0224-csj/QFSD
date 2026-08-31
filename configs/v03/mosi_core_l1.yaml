@@ -1,0 +1,17 @@
+inherits: ../mosi_aligned_4090.yaml
+experiment:
+  name: v03_core_l1
+model:
+  enable_mbsa: false
+  enable_ngrf: false
+  fusion_weight_mode: content_only
+  enable_multitask_heads: false
+  prediction_mode: plain
+loss:
+  task_loss: l1
+  lambda_bal: 0.0
+  lambda_fusion_bal: 0.0
+training:
+  factor_warmup_epochs: 0
+  selection_metric: composite
+  selection_weights: {acc7: 0.12, acc2: 0.04, f1: 0.04, corr: 0.02}

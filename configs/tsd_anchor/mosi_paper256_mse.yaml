@@ -1,0 +1,10 @@
+inherits: mosi_paper128_mse.yaml
+experiment:
+  name: tsd_anchor_paper256_mse
+model:
+  hidden_dim: 256
+  fusion_dim: 256
+  num_heads: 8
+  conv_kernel_size: {L: 5, A: 5, V: 5}
+  tsd_gating_hidden: 256
+  tsd_predictor_hidden: 256

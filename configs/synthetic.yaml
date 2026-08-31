@@ -1,0 +1,33 @@
+inherits: base.yaml
+experiment:
+  name: synthetic_debug
+  device: cpu
+
+data:
+  kind: synthetic
+  seed: 17
+  sizes: {train: 48, valid: 16, test: 16}
+  lengths: {L: 8, A: 10, V: 9}
+  feature_dims: {L: 12, A: 10, V: 8}
+
+model:
+  text_mode: features
+  finetune_bert: false
+  hidden_dim: 16
+  fusion_dim: 16
+  num_heads: 4
+  ffn_dim: 32
+  max_tokens: {L: 8, A: 10, V: 9}
+  input_dropout: 0.0
+  factor_dropout: 0.0
+  attention_dropout: 0.0
+  output_dropout: 0.0
+
+training:
+  batch_size: 8
+  epochs: 2
+  factor_warmup_epochs: 0
+  num_workers: 0
+  pin_memory: false
+  amp: false
+  early_stop_patience: 2

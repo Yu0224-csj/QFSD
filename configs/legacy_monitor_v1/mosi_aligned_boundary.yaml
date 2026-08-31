@@ -1,0 +1,10 @@
+inherits: ../oracle_exposed_v07/mosi_lfhe_boundary.yaml
+
+experiment:
+  name: legacy_monitor_mosi_aligned_boundary
+
+training:
+  protocol_mode: legacy_monitor
+  selection_source: validation
+  scheduler_source: validation
+  evaluate_test: true

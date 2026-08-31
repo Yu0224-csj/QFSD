@@ -1,0 +1,12 @@
+inherits: ../oracle_exposed_v15/mosei_unaligned_lfhe_boundary.yaml
+experiment:
+  name: clean_mosei_unaligned_boundary
+training:
+  protocol_mode: clean
+  selection_source: validation
+  scheduler_source: validation
+  evaluate_test: false
+  amp: false
+  batch_size: 16
+  gradient_accumulation: 1
+  num_workers: 6

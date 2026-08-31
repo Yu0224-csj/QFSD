@@ -1,0 +1,9 @@
+inherits: ../oracle_exposed_v11/mosi_unaligned_lfhe_boundary.yaml
+experiment:
+  name: clean_mosi_unaligned_boundary
+training:
+  protocol_mode: clean
+  selection_source: validation
+  scheduler_source: validation
+  evaluate_test: false
+  amp: false

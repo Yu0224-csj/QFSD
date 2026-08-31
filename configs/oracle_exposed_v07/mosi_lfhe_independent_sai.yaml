@@ -1,0 +1,8 @@
+inherits: mosi_lfhe_boundary.yaml
+
+experiment:
+  name: oracle_mosi_v07_lfhe_independent_sai
+
+model:
+  sai_parameter_sharing: none
+  use_factor_id_embeddings: false

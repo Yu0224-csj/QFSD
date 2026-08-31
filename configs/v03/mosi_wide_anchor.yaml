@@ -1,0 +1,19 @@
+inherits: mosi_anchor.yaml
+experiment:
+  name: v03_wide_anchor
+model:
+  hidden_dim: 256
+  fusion_dim: 256
+  num_heads: 8
+  ffn_dim: 768
+  factor_layers: 1
+  sai_parameter_sharing: type
+  input_dropout: 0.20
+  factor_dropout: 0.30
+  attention_dropout: 0.30
+  output_dropout: 0.50
+training:
+  learning_rate: 5.0e-5
+  bert_learning_rate: 1.0e-5
+  weight_decay: 1.0e-3
+  gradient_accumulation: 8

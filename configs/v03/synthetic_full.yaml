@@ -1,0 +1,27 @@
+inherits: ../synthetic.yaml
+experiment:
+  name: v03_synthetic_full
+model:
+  enable_mbsa: true
+  enable_ngrf: true
+  fusion_weight_mode: content_trust
+  enable_multitask_heads: true
+  prediction_mode: language_residual
+  ordinal_blend: 0.10
+  sai_parameter_sharing: type
+  use_factor_id_embeddings: true
+  training_corruption_prob: {L: 0.05, A: 0.10, V: 0.10}
+loss:
+  task_loss: l1
+  lambda_ord: 0.10
+  lambda_bin: 0.05
+  lambda_group: 0.04
+  lambda_modality: 0.04
+  lambda_trust: 0.05
+  lambda_sup: 0.03
+  lambda_bal: 0.001
+  lambda_fusion_bal: 0.002
+training:
+  epochs: 1
+  evaluate_test: true
+  selection_metric: composite

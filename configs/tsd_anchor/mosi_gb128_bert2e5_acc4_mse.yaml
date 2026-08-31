@@ -1,0 +1,7 @@
+inherits: mosi_gb128_bert2e5_mse.yaml
+
+experiment:
+  name: tsd_gb128_bert2e5_acc4_mse
+
+training:
+  gradient_accumulation: 4

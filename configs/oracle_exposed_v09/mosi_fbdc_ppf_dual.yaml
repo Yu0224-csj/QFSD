@@ -1,0 +1,21 @@
+inherits: mosi_fbdc_base_dual.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_ppf_dual
+cache:
+  selected_experts:
+  - pair
+  - private
+  - fused
+model:
+  use_expert_blend: true
+  blend_limit: 0.22
+  delta_limit: 0.16
+  ordinal_scale: 0.6
+  sign_scale: 0.2
+loss:
+  lambda_blend_utility: 0.06
+  lambda_gate_utility: 0.12
+  lambda_boundary: 0.1
+  lambda_sign_margin: 0.15
+  boundary_margin: 0.04
+  sign_margin: 0.1

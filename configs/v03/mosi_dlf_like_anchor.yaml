@@ -1,0 +1,25 @@
+inherits: mosi_anchor.yaml
+experiment:
+  name: v03_dlf_like_anchor
+model:
+  hidden_dim: 100
+  fusion_dim: 100
+  num_heads: 10
+  ffn_dim: 200
+  factor_layers: 1
+  sai_parameter_sharing: type
+  conv_kernel_size: {L: 5, A: 5, V: 5}
+  input_dropout: 0.20
+  factor_dropout: 0.30
+  attention_dropout: 0.30
+  output_dropout: 0.50
+training:
+  optimizer: adam
+  learning_rate: 1.0e-4
+  bert_learning_rate: 1.0e-4
+  weight_decay: 5.0e-3
+  gradient_accumulation: 10
+  grad_clip: 0.6
+  bert_freeze_epochs: 0
+  early_stop_patience: 10
+  lr_patience: 5

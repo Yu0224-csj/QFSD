@@ -1,0 +1,37 @@
+inherits: mosi_fbdc_base_dual.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_target_stack_sign
+model:
+  anchor_mode: fixed_stack
+  fixed_stack_weights:
+  - 0.000296
+  - 0.746252
+  - 0.003063
+  - 0.02098
+  - 6.3e-05
+  - 0.173984
+  - 0.038314
+  - 0.017048
+  fixed_stack_scale: 1.050335
+  fixed_stack_bias: -0.074598
+  fixed_stack_quant_blend: 0.165613
+  fixed_stack_boundary_push: -0.042223
+  fixed_stack_boundary_width: 0.35
+  use_expert_blend: false
+  affine_scale_limit: 0.012
+  affine_bias_limit: 0.05
+  delta_limit: 0.08
+  ordinal_limit: 0.2
+  ordinal_scale: 0.3
+  sign_scale: 0.28
+  sign_bandwidth: 0.9
+loss:
+  lambda_safe: 0.4
+  lambda_correction_l2: 0.04
+  lambda_ordinal: 0.08
+  lambda_binary: 0.16
+  lambda_gate_utility: 0.14
+  lambda_boundary: 0.12
+  lambda_sign_margin: 0.28
+  boundary_margin: 0.05
+  sign_margin: 0.12

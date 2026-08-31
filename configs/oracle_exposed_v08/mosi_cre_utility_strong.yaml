@@ -1,0 +1,24 @@
+inherits: mosi_cre_all_top2.yaml
+
+experiment:
+  name: oracle_mosi_v08_cre_utility_strong
+
+model:
+  cre_top_k: 2
+  cre_router_temperature: 0.24
+  cre_router_context_scale: 0.05
+  cre_residual_limit: 1.00
+  ordinal_blend: 0.18
+  binary_correction_scale: 0.14
+
+loss:
+  lambda_expert: 0.10
+  lambda_expert_residual: 0.25
+  lambda_expert_router: 0.14
+  lambda_expert_router_ce: 0.22
+  lambda_attractor_utility: 0.10
+  lambda_expert_diversity: 0.001
+  cre_router_target_temperature: 0.10
+  cre_attractor_utility_temperature: 0.10
+  cre_candidate_loss_mix: 0.25
+  cre_router_ce_mix: 1.30

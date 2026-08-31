@@ -1,0 +1,16 @@
+inherits: mosi_lfhe_boundary.yaml
+
+experiment:
+  name: oracle_mosi_v07_lfhe_bounded_huber
+
+model:
+  ordinal_blend: 0.22
+  binary_correction_scale: 0.15
+  prediction_bound: 3.0
+  hierarchical_router_blend_scale: 0.75
+
+loss:
+  task_loss: huber
+  lambda_expert: 0.18
+  lambda_ord: 0.16
+  lambda_bin: 0.10

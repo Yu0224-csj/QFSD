@@ -1,0 +1,19 @@
+inherits: mosi_fbdc_base.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_base_dual
+model:
+  delta_limit: 0.16
+  ordinal_limit: 0.3
+  ordinal_scale: 0.55
+  sign_scale: 0.18
+  sign_bandwidth: 0.7
+loss:
+  lambda_safe: 0.35
+  lambda_ordinal: 0.1
+  lambda_binary: 0.1
+  lambda_gate_utility: 0.1
+  lambda_boundary: 0.08
+  lambda_sign_margin: 0.12
+  boundary_margin: 0.04
+  sign_margin: 0.1
+  binary_balance: true

@@ -1,0 +1,11 @@
+inherits: mosi_anchor.yaml
+experiment:
+  name: v03_anchor_mbsa
+model:
+  enable_mbsa: true
+  mbsa_temperature: 0.70
+  mbsa_entropy_floor: 0.35
+  mbsa_entropy_weight: 0.02
+  mbsa_bias_strength: 1.0
+loss:
+  lambda_bal: 0.001

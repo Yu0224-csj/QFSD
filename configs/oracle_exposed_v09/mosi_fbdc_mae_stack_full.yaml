@@ -1,0 +1,35 @@
+inherits: mosi_fbdc_mae_stack_dual.yaml
+experiment:
+  name: oracle_mosi_v09_fbdc_mae_stack_full
+cache:
+  feature_groups:
+  - decision_scalars
+  - all_expert_features
+  - factor_group_features
+  selected_experts:
+  - language
+  - audio_to_language
+  - vision_to_language
+  - global
+  - pair
+  - private
+  - fused
+model:
+  hidden_dim: 192
+  bottleneck_dim: 96
+  dropout: 0.2
+  use_expert_blend: true
+  blend_limit: 0.12
+  delta_limit: 0.14
+  ordinal_limit: 0.32
+  ordinal_scale: 0.65
+  sign_scale: 0.22
+loss:
+  lambda_safe: 0.5
+  lambda_correction_l2: 0.05
+  lambda_blend_utility: 0.04
+  lambda_gate_utility: 0.14
+  lambda_boundary: 0.14
+  lambda_sign_margin: 0.22
+  boundary_margin: 0.05
+  sign_margin: 0.11

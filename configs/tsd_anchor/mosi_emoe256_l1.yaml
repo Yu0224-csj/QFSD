@@ -1,0 +1,5 @@
+inherits: mosi_emoe256_mse.yaml
+experiment:
+  name: tsd_anchor_emoe256_l1_control
+loss:
+  task_loss: l1

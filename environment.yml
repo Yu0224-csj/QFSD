@@ -1,0 +1,19 @@
+name: qfsd
+channels:
+  - pytorch
+  - nvidia
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pytorch>=2.1
+  - numpy>=1.24
+  - scipy>=1.10
+  - scikit-learn>=1.2
+  - pandas>=1.5
+  - pyyaml>=6.0
+  - tqdm>=4.65
+  - matplotlib>=3.7
+  - pip
+  - pip:
+      - transformers>=4.38
+      - sentencepiece>=0.1.99

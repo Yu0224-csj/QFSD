@@ -1,0 +1,60 @@
+experiment:
+  name: synthetic_fbdc_v09
+  seed: 1111
+  output_root: runs
+cache:
+  feature_groups:
+  - decision_scalars
+  - selected_expert_features
+  selected_experts:
+  - language
+  - pair
+  - private
+  - fused
+  standardize: true
+  standardize_clip: 8.0
+model:
+  hidden_dim: 48
+  bottleneck_dim: 24
+  dropout: 0.0
+  anchor_mode: base
+  use_expert_blend: true
+  blend_limit: 0.2
+  affine_scale_limit: 0.03
+  affine_bias_limit: 0.05
+  delta_limit: 0.15
+  ordinal_limit: 0.25
+  ordinal_scale: 0.4
+  sign_scale: 0.12
+  sign_bandwidth: 0.75
+  prediction_bound: 3.0
+  initial_gate_bias: -8.0
+loss:
+  task_loss: l1
+  lambda_safe: 0.25
+  lambda_correction_l2: 0.02
+  lambda_ordinal: 0.05
+  lambda_binary: 0.05
+  lambda_gate_utility: 0.05
+  lambda_blend_utility: 0.03
+  utility_temperature: 0.15
+  blend_target_temperature: 0.25
+  lambda_boundary: 0.05
+  lambda_sign_margin: 0.05
+  boundary_margin: 0.03
+  sign_margin: 0.08
+  binary_balance: true
+training:
+  train_splits:
+  - train
+  epochs: 3
+  batch_size: 16
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stop_patience: 3
+  lr_patience: 2
+  num_workers: 0
+  protocol_mode: legacy_monitor
+  selection_source: validation
+  scheduler_source: validation
+  selection_metric: mae
